@@ -2,45 +2,35 @@
 
 rm -rf .repo/local_manifests/
 
-# Local TimeZone
-sudo rm -rf /etc/localtime
-sudo ln -s /usr/share/zoneinfo/Asia/Dhaka /etc/localtime
-
 # Rom source repo
-repo init --depth=1 -u https://github.com/Evolution-X/manifest -b bka --git-lfs
+repo init -u https://github.com/Evolution-X/manifest -b cnb --git-lfs
 echo "=================="
 echo "Repo init success"
 echo "=================="
 
 # Clone local_manifests repository
-git clone -b evox-bka https://github.com/israfilbd/local_manifests .repo/local_manifests
+git clone -b evox-17 https://github.com/ij-project/local_manifests .repo/local_manifests
 echo "============================"
 echo "Local manifest clone success"
 echo "============================"
 
 # Sync the repositories
-/opt/crave/resync.sh
+repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
 echo "============================"
-
-# Remove Project
-rm -rf hardware/interfaces/sensors/2.0/multihal
-echo "======= Remove Done ======"
 
 # UDFPS & Mic Fix
 echo ">>> Cherry picking..." && cd frameworks/base && git fetch https://github.com/ij-project/frameworks_base && (git cherry-pick df727e5 || git cherry-pick --skip) && cd ../..
 echo "======= Cherry picking Done ======"
 
 # Export
-export BUILD_USERNAME=ij-israfil
-export BUILD_HOSTNAME=crave
 echo "======= Export Done ======"
 
 # Set up build environment
-source build/envsetup.sh
+. build/envsetup.sh
 echo "====== Envsetup Done ======="
 
 # Lunch
-lunch lineage_RMX1901-bp4a-user
+lunch lineage_RMX1901-cp2a-user
 echo "============="
 
 # Make cleaninstall
