@@ -19,7 +19,9 @@ repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
 echo "============================"
 
 # UDFPS & Mic Fix
-echo ">>> Cherry picking..." && cd frameworks/base && git fetch https://github.com/ij-project/frameworks_base && (git cherry-pick df727e5 || git cherry-pick --skip) && cd ../..
+echo ">>> Cherry picking..." && cd frameworks/base && git fetch https://github.com/ij-project/frameworks_base && \
+(git cherry-pick df727e5 || git cherry-pick --skip) && \
+(git cherry-pick 23ccb4d || git cherry-pick --skip) && cd ../..
 echo "======= Cherry picking Done ======"
 
 # Export
